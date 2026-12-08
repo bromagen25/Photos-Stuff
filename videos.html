@@ -13,55 +13,92 @@
       <a href="videos.html" aria-current="page">Videos</a>
       <button type="button" id="share">Share</button>
     </nav>
-    <h1>Videos</h1>
-    <div id="videos"></div>
+    <h1 id="title">Videos</h1>
+    <a class="back" id="back" hidden>&larr; Back to Photo Gallery</a>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="tabs sub" id="subtabs" role="tablist" hidden></div>
+    <div class="video-grid" id="videos"></div>
   </main>
 
   <script src="videos.js"></script>
   <script src="share.js"></script>
   <script>
-    // Turns a normal YouTube link into the address of its on-page player
+    const $ = id => document.getElementById(id);
+    const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const keyOf = tab => tab.gallery || slug(tab.name);
+
+    // Turns any normal YouTube link into the address of its on-page player
     function playerAddress(link) {
-      const url = new URL(link);
-      const list = url.searchParams.get("list");
-      const parts = url.pathname.split("/").filter(Boolean);
-      let video = url.searchParams.get("v");
-      if (url.hostname === "youtu.be") video = parts[0];
-      if (parts[0] === "shorts" || parts[0] === "live") video = parts[1];
-      if (video) return "https://www.youtube.com/embed/" + encodeURIComponent(video);
-      if (list) return "https://www.youtube.com/embed/videoseries?list=" + encodeURIComponent(list);
+      try {
+        const url = new URL(/^https?:/i.test(link) ? link : "https://" + link);
+        const parts = url.pathname.split("/").filter(Boolean);
+        let video = url.searchParams.get("v");
+        if (url.hostname === "youtu.be") video = parts[0];
+        if (["shorts", "live", "embed"].includes(parts[0]) && parts[1] !== "videoseries") video = parts[1];
+        if (video) return "https://www.youtube.com/embed/" + encodeURIComponent(video);
+        const list = url.searchParams.get("list");
+        if (list) return "https://www.youtube.com/embed/videoseries?list=" + encodeURIComponent(list);
+      } catch (error) { /* not a link */ }
       return "";
     }
 
-    VIDEOS.forEach(item => {
-      const section = document.createElement("section");
-      section.className = "video";
+    function tabButtons(box, tabs, chosen, hashFor) {
+      box.replaceChildren(...tabs.map(tab => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.role = "tab";
+        button.textContent = tab.name;
+        button.setAttribute("aria-selected", tab === chosen);
+        button.onclick = () => { location.hash = hashFor(tab); };
+        return button;
+      }));
+    }
 
-      const name = document.createElement("h2");
-      name.textContent = item.title;
-      section.append(name);
+    function render() {
+      const [wanted, wantedSub] = location.hash.slice(1).split("/");
+      const tab = VIDEO_TABS.find(t => keyOf(t) === wanted) || VIDEO_TABS[0];
+      const sub = tab.subTabs && (tab.subTabs.find(s => slug(s.name) === wantedSub) || tab.subTabs[0]);
 
-      const address = playerAddress(item.link);
-      if (address) {
+      tabButtons($("tabs"), VIDEO_TABS, tab, keyOf);
+      $("subtabs").hidden = !sub;
+      if (sub) tabButtons($("subtabs"), tab.subTabs, sub, s => keyOf(tab) + "/" + slug(s.name));
+
+      $("back").hidden = !tab.gallery;
+      if (tab.gallery) $("back").href = "gallery.html?event=" + encodeURIComponent(tab.gallery);
+
+      const cards = ((sub || tab).videos || "").split("\n").map(line => line.trim()).filter(Boolean).map(line => {
+        const [link, ...words] = line.split(/\s+/);
+        const address = playerAddress(link);
+        if (!address) return null;
+        const card = document.createElement("figure");
         const frame = document.createElement("iframe");
         frame.src = address;
-        frame.title = item.title;
+        frame.title = words.join(" ") || tab.name + " video";
+        frame.loading = "lazy";
         frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         frame.referrerPolicy = "strict-origin-when-cross-origin";
         frame.allowFullscreen = true;
-        section.append(frame);
+        card.append(frame);
+        if (words.length) {
+          const caption = document.createElement("figcaption");
+          caption.textContent = words.join(" ");
+          card.append(caption);
+        }
+        return card;
+      }).filter(Boolean);
+
+      if (!cards.length) {
+        const note = document.createElement("p");
+        note.className = "empty";
+        note.textContent = "Videos coming soon.";
+        cards.push(note);
       }
+      $("videos").replaceChildren(...cards);
+    }
 
-      const open = document.createElement("a");
-      open.className = "button";
-      open.href = item.link;
-      open.target = "_blank";
-      open.rel = "noopener";
-      open.textContent = "Watch on YouTube \u2197";
-      section.append(open);
-
-      document.getElementById("videos").append(section);
-    });
+    $("title").textContent = VIDEO_PAGE_TITLE;
+    window.addEventListener("hashchange", render);
+    render();
   </script>
 </body>
 </html>

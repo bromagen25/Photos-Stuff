@@ -1,9 +1,9 @@
 :root {
-  --bg: #10151c;
-  --card: #1b232e;
-  --text: #f2f4f7;
-  --muted: #9aa7b8;
-  --accent: #e0453a;
+  --bg: #000000;
+  --card: #111827;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --accent: #dc2626;
 }
 * { box-sizing: border-box; }
 body {
@@ -71,6 +71,12 @@ dialog[open] { display: grid; grid-template-rows: auto 1fr auto; }
 .menu a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* Videos page */
-.video { max-width: 900px; margin-bottom: 32px; }
-.video h2 { font-size: 1.2rem; }
-.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; margin-bottom: 12px; }
+h1 { color: #f87171; }
+#back { display: inline-block; margin-bottom: 16px; color: #f87171; }
+.tabs.sub { margin-top: -8px; }
+.tabs[hidden], #back[hidden] { display: none; }
+.video-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.video-grid figure { margin: 0; }
+.video-grid iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #111; }
+.video-grid figcaption { margin-top: 8px; text-align: center; font-weight: 600; color: #f87171; }
+.no-cover { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; color: var(--muted); }

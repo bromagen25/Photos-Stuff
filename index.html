@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bromagens Rugby Photos</title>
+  <title>Photo Gallery</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,11 +13,12 @@
       <a href="videos.html">Videos</a>
       <button type="button" id="share">Share</button>
     </nav>
-    <h1 id="site-title">Bromagens Rugby Photos</h1>
+    <h1 id="site-title">Photo Gallery</h1>
     <div class="events" id="events"></div>
   </main>
 
   <script src="photos.js"></script>
+  <script src="more-events.js"></script>
   <script src="share.js"></script>
   <script>
     document.title = SITE_TITLE;
@@ -36,12 +37,17 @@
         img.src = cover;
         img.alt = "";
         card.append(img);
+      } else {
+        const blank = document.createElement("div");
+        blank.className = "no-cover";
+        blank.textContent = "Photos coming soon";
+        card.append(blank);
       }
 
       const name = document.createElement("h2");
       name.textContent = event.title;
       const count = document.createElement("p");
-      count.textContent = all.length ? all.length + " photos" : "Photos coming soon";
+      count.textContent = all.length ? all.length + " photos" : "";
       card.append(name, count);
 
       document.getElementById("events").append(card);
