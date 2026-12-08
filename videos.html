@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="videos.html" aria-current="page">Videos</a>
+      <button type="button" id="share">Share</button>
+    </nav>
+    <h1>Videos</h1>
+    <div id="videos"></div>
+  </main>
+
+  <script src="videos.js"></script>
+  <script src="share.js"></script>
+  <script>
+    // Turns a normal YouTube link into the address of its on-page player
+    function playerAddress(link) {
+      const url = new URL(link);
+      const list = url.searchParams.get("list");
+      const parts = url.pathname.split("/").filter(Boolean);
+      let video = url.searchParams.get("v");
+      if (url.hostname === "youtu.be") video = parts[0];
+      if (parts[0] === "shorts" || parts[0] === "live") video = parts[1];
+      if (video) return "https://www.youtube.com/embed/" + encodeURIComponent(video);
+      if (list) return "https://www.youtube.com/embed/videoseries?list=" + encodeURIComponent(list);
+      return "";
+    }
+
+    VIDEOS.forEach(item => {
+      const section = document.createElement("section");
+      section.className = "video";
+
+      const name = document.createElement("h2");
+      name.textContent = item.title;
+      section.append(name);
+
+      const address = playerAddress(item.link);
+      if (address) {
+        const frame = document.createElement("iframe");
+        frame.src = address;
+        frame.title = item.title;
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.allowFullscreen = true;
+        section.append(frame);
+      }
+
+      const open = document.createElement("a");
+      open.className = "button";
+      open.href = item.link;
+      open.target = "_blank";
+      open.rel = "noopener";
+      open.textContent = "Watch on YouTube \u2197";
+      section.append(open);
+
+      document.getElementById("videos").append(section);
+    });
+  </script>
+</body>
+</html>

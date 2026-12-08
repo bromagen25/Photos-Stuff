@@ -8,6 +8,11 @@
 </head>
 <body>
   <main>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="videos.html">Videos</a>
+      <button type="button" id="share">Share</button>
+    </nav>
     <a class="back" href="index.html">&larr; All galleries</a>
     <h1 id="title"></h1>
     <a class="button" id="album" target="_blank" rel="noopener" hidden>Team album &#8599;</a>
@@ -32,6 +37,7 @@
   </dialog>
 
   <script src="photos.js"></script>
+  <script src="share.js"></script>
   <script>
     const $ = id => document.getElementById(id);
     const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

@@ -3,16 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bromagens Rugby Photos</title>
+  <title>Photo Gallery</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1 id="site-title">Bromagens Rugby Photos</h1>
+    <nav class="menu">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="videos.html">Videos</a>
+      <button type="button" id="share">Share</button>
+    </nav>
+    <h1 id="site-title">Photo Gallery</h1>
     <div class="events" id="events"></div>
   </main>
 
   <script src="photos.js"></script>
+  <script src="share.js"></script>
   <script>
     document.title = SITE_TITLE;
     document.getElementById("site-title").textContent = SITE_TITLE;
