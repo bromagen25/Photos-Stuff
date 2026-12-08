@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <a class="back" href="index.html">&larr; All galleries</a>
+    <h1 id="title"></h1>
+    <a class="button" id="album" target="_blank" rel="noopener" hidden>Team album &#8599;</a>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="panel" role="tabpanel"></div>
+  </main>
+
+  <dialog id="viewer">
+    <div class="bar">
+      <span id="caption"></span>
+      <span>
+        <a id="full" target="_blank" rel="noopener">Full size &#8599;</a>
+        &nbsp;
+        <button id="close" type="button">Close</button>
+      </span>
+    </div>
+    <div class="stage"><img id="big" alt=""></div>
+    <div class="bar bottom">
+      <button id="prev" type="button">&larr; Previous</button>
+      <button id="next" type="button">Next &rarr;</button>
+    </div>
+  </dialog>
+
+  <script src="photos.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const fileName = src => src.split("/").pop().replace(/\.[a-z0-9]+$/i, "");
+
+    const wanted = new URLSearchParams(location.search).get("event");
+    const event = EVENTS.find(e => e.id === wanted);
+    let photos = [];
+    let current = 0;
+
+    function showTab(tab) {
+      [...$("tabs").children].forEach(b => b.setAttribute("aria-selected", b.textContent === tab.name));
+      photos = readPhotos(tab.photos);
+      $("panel").replaceChildren();
+
+      if (!photos.length) {
+        const note = document.createElement("p");
+        note.className = "empty";
+        note.textContent = "Photos coming soon.";
+        $("panel").append(note);
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "grid";
+      photos.forEach((photo, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        const img = document.createElement("img");
+        img.src = photo.src;
+        img.alt = tab.name + " photo " + fileName(photo.src);
+        img.loading = "lazy";
+        button.append(img);
+        button.onclick = () => { show(i); $("viewer").showModal(); };
+        grid.append(button);
+      });
+      $("panel").append(grid);
+    }
+
+    function show(i) {
+      current = (i + photos.length) % photos.length;
+      const photo = photos[current];
+      $("big").src = photo.src;
+      $("big").alt = fileName(photo.src);
+      $("full").href = photo.page || photo.src;
+      $("caption").textContent = fileName(photo.src) + "  (" + (current + 1) + " of " + photos.length + ")";
+    }
+
+    $("prev").onclick = () => show(current - 1);
+    $("next").onclick = () => show(current + 1);
+    $("close").onclick = () => $("viewer").close();
+
+    document.addEventListener("keydown", e => {
+      if (!$("viewer").open) return;
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+
+    // Swipe left / right on phones
+    let startX = null;
+    $("big").addEventListener("touchstart", e => { startX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    $("big").addEventListener("touchend", e => {
+      if (startX === null) return;
+      const moved = e.changedTouches[0].clientX - startX;
+      if (Math.abs(moved) > 50) show(current + (moved < 0 ? 1 : -1));
+      startX = null;
+    });
+
+    if (!event) {
+      $("title").textContent = "Gallery not found";
+    } else {
+      document.title = event.title;
+      $("title").textContent = event.title;
+      if (event.albumLink) {
+        $("album").href = event.albumLink;
+        $("album").hidden = false;
+      }
+      event.tabs.forEach(tab => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.role = "tab";
+        button.textContent = tab.name;
+        button.onclick = () => {
+          history.replaceState(null, "", "#" + slug(tab.name));
+          showTab(tab);
+        };
+        $("tabs").append(button);
+      });
+      // Open the tab in the address, otherwise the first tab that has photos
+      const first = event.tabs.find(t => "#" + slug(t.name) === location.hash)
+        || event.tabs.find(t => readPhotos(t.photos).length)
+        || event.tabs[0];
+      if (first) showTab(first);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1 id="site-title">Photo Gallery</h1>
+    <div class="events" id="events"></div>
+  </main>
+
+  <script src="photos.js"></script>
+  <script>
+    document.title = SITE_TITLE;
+    document.getElementById("site-title").textContent = SITE_TITLE;
+
+    EVENTS.forEach(event => {
+      const all = event.tabs.flatMap(tab => readPhotos(tab.photos));
+
+      const card = document.createElement("a");
+      card.className = "event-card";
+      card.href = "gallery.html?event=" + encodeURIComponent(event.id);
+
+      const cover = event.cover || (all[0] && all[0].src);
+      if (cover) {
+        const img = document.createElement("img");
+        img.src = cover;
+        img.alt = "";
+        card.append(img);
+      }
+
+      const name = document.createElement("h2");
+      name.textContent = event.title;
+      const count = document.createElement("p");
+      count.textContent = all.length ? all.length + " photos" : "Photos coming soon";
+      card.append(name, count);
+
+      document.getElementById("events").append(card);
+    });
+  </script>
+</body>
+</html>
