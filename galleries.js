@@ -35,41 +35,69 @@ GALLERY("knoxville-santa-7s-2026", {
     { name: "Game 3", photos: `
     ` },
     { name: "Team Photos", photos: `
-https://i.ibb.co/trf4L3M/DSC-0175.jpg https://ibb.co/yjTX4Vn
-https://i.ibb.co/NfDJ8wc/DSC-0176.jpg https://ibb.co/fZ6yhmj
-https://i.ibb.co/dw8VsNmy/DSC-0177.jpg https://ibb.co/gLkfb04C
-https://i.ibb.co/NgMpDGfj/DSC-0179.jpg https://ibb.co/dsR6CHX2
-https://i.ibb.co/LdrdX8JC/DSC-0180.jpg https://ibb.co/8gbgL0dj
-https://i.ibb.co/dsP04gqJ/DSC-0181.jpg https://ibb.co/Y4c7BZMT
-https://i.ibb.co/cWCmDQD/DSC-0182.jpg https://ibb.co/JYyh5H5
-https://i.ibb.co/93bHFTgj/DSC-0183.jpg https://ibb.co/x81qpjLQ
-https://i.ibb.co/Zzm4jdpX/DSC-0185.jpg https://ibb.co/r2s8jkR0
-https://i.ibb.co/zhrYdDhw/DSC-0186.jpg https://ibb.co/xSD0ZdSQ
-https://i.ibb.co/ks7TF38W/DSC-0187.jpg https://ibb.co/LXFyfQt2
-https://i.ibb.co/wNZVkz3h/DSC-0188.jpg https://ibb.co/pv6c7LGj
-https://i.ibb.co/M5hp1yWr/DSC-0189.jpg https://ibb.co/dJc6ps1F
-https://i.ibb.co/b5Rz7KVR/DSC-0190.jpg https://ibb.co/PGzwt6yz
-https://i.ibb.co/GQYp9rTs/DSC-0191.jpg https://ibb.co/TMj21NLK
-https://i.ibb.co/gMNTgXzJ/DSC-0192.jpg https://ibb.co/27xtKLgd
-https://i.ibb.co/9mBBJLHB/DSC-0193.jpg https://ibb.co/4wCCcGRC
-https://i.ibb.co/4ZYC00s1/DSC-0194.jpg https://ibb.co/C5M4SSJP
-https://i.ibb.co/pvFDm1s2/DSC-0195.jpg https://ibb.co/JRJLhcbn
-https://i.ibb.co/sd8QbB2Z/DSC-0196.jpg https://ibb.co/mVftbxG3
-https://i.ibb.co/V06fXkHJ/DSC-0197.jpg https://ibb.co/xKZxVrmX
-https://i.ibb.co/d3tdy1S/DSC-0198.jpg https://ibb.co/6p835V2
-https://i.ibb.co/FkBKHQKn/DSC-0200.jpg https://ibb.co/9mqNZxNG
-https://i.ibb.co/4RtvLS1w/DSC-0201.jpg https://ibb.co/ch3f98YK
-https://i.ibb.co/s0c6NGJ/DSC-0202.jpg https://ibb.co/2DRsCQY
-https://i.ibb.co/hJDtSFkW/DSC-0203.jpg https://ibb.co/Vc2PsYdS
-https://i.ibb.co/1YGqMMYD/DSC-0204.jpg https://ibb.co/9mHThhmF
-https://i.ibb.co/cXJ3r5rL/DSC-0205.jpg https://ibb.co/vv1qj5jY
-https://i.ibb.co/PGSF42mn/DSC-0206.jpg https://ibb.co/LdGY6TkW
-https://i.ibb.co/ynkvsSBM/DSC-0207.jpg https://ibb.co/JRp6kQFb
-https://i.ibb.co/1Y7fcJ2S/DSC-0208.jpg https://ibb.co/4wKZkgNQ
-https://i.ibb.co/WY42ZpW/DSC-0209.jpg https://ibb.co/dzw5FJ0
-https://i.ibb.co/Kcd6T4rx/DSC-0210.jpg https://ibb.co/cK0J4frh
-https://i.ibb.co/zH2xQ9qT/DSC-0211.jpg https://ibb.co/6Jtwr9j7
-https://i.ibb.co/WWJDjNsJ/DSC-0212.jpg https://ibb.co/995wSmG5
+https://i.ibb.co/KxtsW3jL/DSC-0486.jpg
+https://i.ibb.co/rKvXb2Yz/DSC-0485.jpg
+https://i.ibb.co/8nSk18rS/DSC-0487.jpg
+https://i.ibb.co/0ppdTPmm/DSC-0488.jpg
+https://i.ibb.co/hJ3mjmsm/DSC-0490.jpg
+https://i.ibb.co/S4Z2wM3S/DSC-0489.jpg
+https://i.ibb.co/m51qmCSd/DSC-0491.jpg
+https://i.ibb.co/SXTyLXkn/DSC-0493.jpg
+https://i.ibb.co/3YjBNkcV/DSC-0496.jpg
+https://i.ibb.co/LdTVn01v/DSC-0494.jpg
+https://i.ibb.co/twTyX2Z6/DSC-0501.jpg
+https://i.ibb.co/Ngn6C1xM/DSC-0502.jpg
+https://i.ibb.co/rR468s10/DSC-0503.jpg
+https://i.ibb.co/KxgfHkCr/DSC-0504.jpg
+https://i.ibb.co/RTCn6tWQ/DSC-0505.jpg
+https://i.ibb.co/99HL6qfX/DSC-0506.jpg
+https://i.ibb.co/TxKZGBQ3/DSC-0527.jpg
+https://i.ibb.co/23JGQTJS/DSC-0528.jpg
+https://i.ibb.co/NdyscbbR/DSC-0531.jpg
+https://i.ibb.co/tTVwqfVy/DSC-0532.jpg
+https://i.ibb.co/cSMW4821/DSC-0533.jpg
+https://i.ibb.co/n86VzPdT/DSC-0535.jpg
+https://i.ibb.co/jvR0Nz8h/DSC-0536.jpg
+https://i.ibb.co/7N0TJH38/DSC-0560.jpg
+https://i.ibb.co/ycfdVrgH/DSC-0562.jpg
+https://i.ibb.co/CK5Sx7mz/DSC-0588.jpg
+https://i.ibb.co/DfyKWx2L/DSC-0589.jpg
+https://i.ibb.co/ccwVyGsg/DSC-0591.jpg
+https://i.ibb.co/ZRVm0j2D/DSC-0592.jpg
+https://i.ibb.co/VY6XcTmp/DSC-0635.jpg
+https://i.ibb.co/sdb0BzG2/DSC-0605.jpg
+https://i.ibb.co/LhrTn1v4/DSC-0643.jpg
+https://i.ibb.co/5W49tkg3/DSC-0644.jpg
+https://i.ibb.co/xqPhXXgK/DSC-0645.jpg
+https://i.ibb.co/sdS50TN4/DSC-0646.jpg
+https://i.ibb.co/rG1Sh14L/DSC-0647.jpg
+https://i.ibb.co/2Ygsx7Dp/DSC-0648.jpg
+https://i.ibb.co/C49BHJW/DSC-0175.jpg
+https://i.ibb.co/1JjFm7pG/DSC-0176.jpg
+https://i.ibb.co/jZbVZt9g/DSC-0177.jpg
+https://i.ibb.co/99FKc87X/DSC-0179.jpg
+https://i.ibb.co/6cpFNWXg/DSC-0180.jpg
+https://i.ibb.co/yc3r6bvG/DSC-0182.jpg
+https://i.ibb.co/MkQvFhp6/DSC-0181.jpg
+https://i.ibb.co/wZzjTnCj/DSC-0183.jpg
+https://i.ibb.co/nWm0zcf/DSC-0185.jpg
+https://i.ibb.co/FbdTktH5/DSC-0186.jpg
+https://i.ibb.co/xSyx461Q/DSC-0187.jpg
+https://i.ibb.co/M53xXSmz/DSC-0189.jpg
+https://i.ibb.co/pvcNVbkt/DSC-0188.jpg
+https://i.ibb.co/B504pQqW/DSC-0191.jpg
+https://i.ibb.co/h1yZSXKd/DSC-0192.jpg
+https://i.ibb.co/5WFcjgYr/DSC-0190.jpg
+https://i.ibb.co/993sq23T/DSC-0193.jpg
+https://i.ibb.co/QFN4zRhM/DSC-0195.jpg
+https://i.ibb.co/PshSfFx4/DSC-0194.jpg
+https://i.ibb.co/r2mdrm0k/DSC-0196.jpg
+https://i.ibb.co/C3Xv2Mtt/DSC-0197.jpg
+https://i.ibb.co/1fB3ZFGM/DSC-0198.jpg
+https://i.ibb.co/ZRYNMrBn/DSC-0200.jpg
+https://i.ibb.co/21dJ8cB7/DSC-0201.jpg
+https://i.ibb.co/hJz7Lxy3/DSC-0202.jpg
+https://i.ibb.co/MDY9dhQH/DSC-0203.jpg
     ` },
   ],
 });
