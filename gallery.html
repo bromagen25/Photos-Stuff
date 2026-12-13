@@ -7,15 +7,20 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
+  <header class="top">
+    <a class="brand" href="index.html">Bromagens Rugby Photos</a>
     <nav class="menu">
       <a href="index.html">Home</a>
       <a href="videos.html">Videos</a>
       <button type="button" id="share">Share</button>
     </nav>
-    <a class="back" href="index.html">&larr; All galleries</a>
+  </header>
+  <main>
     <h1 id="title"></h1>
-    <a class="button" id="album" target="_blank" rel="noopener" hidden>Team album &#8599;</a>
+    <div class="actions">
+      <a class="button" id="videos" hidden>Watch videos</a>
+      <a class="button" id="album" target="_blank" rel="noopener" hidden>Team album &#8599;</a>
+    </div>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div id="panel" role="tabpanel"></div>
   </main>
@@ -36,24 +41,19 @@
     </div>
   </dialog>
 
-  <script src="photos.js"></script>
-  <script src="more-events.js"></script>
+  <script src="core.js"></script>
   <script src="share.js"></script>
   <script>
     const $ = id => document.getElementById(id);
     const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const fileName = src => src.split("/").pop().replace(/\.[a-z0-9]+$/i, "");
-
-    const wanted = new URLSearchParams(location.search).get("event");
-    const event = EVENTS.find(e => e.id === wanted);
+    const label = src => src.split("?")[0].split("/").pop().replace(/\.[a-z0-9]+$/i, "");
     let photos = [];
     let current = 0;
 
     function showTab(tab) {
       [...$("tabs").children].forEach(b => b.setAttribute("aria-selected", b.textContent === tab.name));
-      photos = readPhotos(tab.photos);
+      photos = tab.photos;
       $("panel").replaceChildren();
-
       if (!photos.length) {
         const note = document.createElement("p");
         note.className = "empty";
@@ -61,16 +61,16 @@
         $("panel").append(note);
         return;
       }
-
       const grid = document.createElement("div");
       grid.className = "grid";
       photos.forEach((photo, i) => {
         const button = document.createElement("button");
         button.type = "button";
         const img = document.createElement("img");
-        img.src = photo.src;
-        img.alt = tab.name + " photo " + fileName(photo.src);
         img.loading = "lazy";
+        img.alt = tab.name + " photo " + label(photo.src);
+        img.onerror = () => button.classList.add("broken");
+        img.src = photo.src;
         button.append(img);
         button.onclick = () => { show(i); $("viewer").showModal(); };
         grid.append(button);
@@ -82,22 +82,19 @@
       current = (i + photos.length) % photos.length;
       const photo = photos[current];
       $("big").src = photo.src;
-      $("big").alt = fileName(photo.src);
+      $("big").alt = label(photo.src);
       $("full").href = photo.page || photo.src;
-      $("caption").textContent = fileName(photo.src) + "  (" + (current + 1) + " of " + photos.length + ")";
+      $("caption").textContent = label(photo.src) + "  (" + (current + 1) + " of " + photos.length + ")";
     }
 
     $("prev").onclick = () => show(current - 1);
     $("next").onclick = () => show(current + 1);
     $("close").onclick = () => $("viewer").close();
-
     document.addEventListener("keydown", e => {
       if (!$("viewer").open) return;
       if (e.key === "ArrowLeft") show(current - 1);
       if (e.key === "ArrowRight") show(current + 1);
     });
-
-    // Swipe left / right on phones
     let startX = null;
     $("big").addEventListener("touchstart", e => { startX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
     $("big").addEventListener("touchend", e => {
@@ -107,32 +104,30 @@
       startX = null;
     });
 
-    if (!event) {
-      $("title").textContent = "Gallery not found";
-    } else {
-      document.title = event.title;
-      $("title").textContent = event.title;
-      if (event.albumLink) {
-        $("album").href = event.albumLink;
-        $("album").hidden = false;
-      }
-      event.tabs.forEach(tab => {
+    (async () => {
+      const id = new URLSearchParams(location.search).get("event");
+      await addScript("galleries/list.js");
+      const known = typeof GALLERY_LIST !== "undefined" && GALLERY_LIST.includes(id);
+      const data = known && await loadGallery(id);
+      if (!data) { $("title").textContent = "Gallery not found"; return; }
+
+      document.title = data.title;
+      $("title").textContent = data.title;
+      if (data.videos) { $("videos").href = "videos.html#" + data.videos; $("videos").hidden = false; }
+      if (data.albumLink) { $("album").href = data.albumLink; $("album").hidden = false; }
+
+      const tabs = buildGallery(data).tabs;
+      tabs.forEach(tab => {
         const button = document.createElement("button");
         button.type = "button";
         button.role = "tab";
         button.textContent = tab.name;
-        button.onclick = () => {
-          history.replaceState(null, "", "#" + slug(tab.name));
-          showTab(tab);
-        };
+        button.onclick = () => { history.replaceState(null, "", "#" + slug(tab.name)); showTab(tab); };
         $("tabs").append(button);
       });
-      // Open the tab in the address, otherwise the first tab that has photos
-      const first = event.tabs.find(t => "#" + slug(t.name) === location.hash)
-        || event.tabs.find(t => readPhotos(t.photos).length)
-        || event.tabs[0];
+      const first = tabs.find(t => "#" + slug(t.name) === location.hash) || tabs.find(t => t.photos.length) || tabs[0];
       if (first) showTab(first);
-    }
+    })();
   </script>
 </body>
 </html>
