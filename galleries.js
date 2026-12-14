@@ -5,7 +5,7 @@
 //
 //  ADD A GALLERY : open new-gallery.html on your site. It builds an updated
 //                  copy of this file for you to upload.
-//  SWAP LINKS    : the same page swaps new ImgBB links into an old gallery.
+//  ADD PHOTOS    : the same page adds more Postimages links to a gallery you already have.
 //  BY HAND       : paste links between the two ` marks. Never delete a ` mark
 //                  or a comma.
 // ==================================================================
@@ -22,7 +22,7 @@ GALLERY("knoxville-santa-7s-2026", {
   albumLink: "https://postimg.cc/gallery/w9qDK40",
   videos: "",
 
-  // Paste new ImgBB links between the two ` marks below (or use new-gallery.html)
+  // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
 
   `,
@@ -30,6 +30,14 @@ GALLERY("knoxville-santa-7s-2026", {
   tabs: [
     { name: "Game 1", photos: `
 https://i.postimg.cc/Rh4wy4rC/Game-1-(1).jpg
+https://i.postimg.cc/mDQQmhnT/Game-1-(2).jpg
+https://i.postimg.cc/x8nLhnr0/Game-1-(3).jpg
+https://i.postimg.cc/gjm3Qm9h/Game-1-(4).jpg
+https://i.postimg.cc/YChYJdPL/Game-1-(5).jpg
+https://i.postimg.cc/1XvVdFcc/Game-1-(6).jpg
+https://i.postimg.cc/Hx4yQRrZ/Game-1-(7).jpg
+https://i.postimg.cc/nzYDvgX5/Game-1-(8).jpg
+https://i.postimg.cc/5ysQrzq8/Game-1-(9).jpg
 https://i.postimg.cc/XNL5XMSd/Game-1-(10).jpg
 https://i.postimg.cc/wMwRrNcF/Game-1-(11).jpg
 https://i.postimg.cc/X7vCC2nW/Game-1-(12).jpg
@@ -40,7 +48,6 @@ https://i.postimg.cc/Cx3B9SDm/Game-1-(16).jpg
 https://i.postimg.cc/P5gp0TZg/Game-1-(17).jpg
 https://i.postimg.cc/L8cYG2LM/Game-1-(18).jpg
 https://i.postimg.cc/cLpgP0w0/Game-1-(19).jpg
-https://i.postimg.cc/mDQQmhnT/Game-1-(2).jpg
 https://i.postimg.cc/3RBkyGqV/Game-1-(20).jpg
 https://i.postimg.cc/q72hTSxs/Game-1-(21).jpg
 https://i.postimg.cc/C1YZL7cv/Game-1-(22).jpg
@@ -51,7 +58,6 @@ https://i.postimg.cc/kGgBW43V/Game-1-(26).jpg
 https://i.postimg.cc/PJVNyjTF/Game-1-(27).jpg
 https://i.postimg.cc/sxH1mrsb/Game-1-(28).jpg
 https://i.postimg.cc/8kZFNhMF/Game-1-(29).jpg
-https://i.postimg.cc/x8nLhnr0/Game-1-(3).jpg
 https://i.postimg.cc/Wp5DTMgM/Game-1-(30).jpg
 https://i.postimg.cc/Yqjv9hzP/Game-1-(31).jpg
 https://i.postimg.cc/65T83yfF/Game-1-(32).jpg
@@ -62,7 +68,6 @@ https://i.postimg.cc/vHjc6bP8/Game-1-(36).jpg
 https://i.postimg.cc/zXMVR8dV/Game-1-(37).jpg
 https://i.postimg.cc/jS7CHmmV/Game-1-(38).jpg
 https://i.postimg.cc/VNPvD4PL/Game-1-(39).jpg
-https://i.postimg.cc/gjm3Qm9h/Game-1-(4).jpg
 https://i.postimg.cc/CKC1tDw5/Game-1-(40).jpg
 https://i.postimg.cc/cJGCXTGg/Game-1-(41).jpg
 https://i.postimg.cc/fb7LFXMV/Game-1-(42).jpg
@@ -73,7 +78,6 @@ https://i.postimg.cc/VvvkdVnp/Game-1-(46).jpg
 https://i.postimg.cc/RFX0CB6r/Game-1-(47).jpg
 https://i.postimg.cc/ryZpvq2W/Game-1-(48).jpg
 https://i.postimg.cc/htTPzxQS/Game-1-(49).jpg
-https://i.postimg.cc/YChYJdPL/Game-1-(5).jpg
 https://i.postimg.cc/sg7DQSQq/Game-1-(50).jpg
 https://i.postimg.cc/59KtZfWG/Game-1-(51).jpg
 https://i.postimg.cc/g0pcvJ3v/Game-1-(52).jpg
@@ -84,50 +88,26 @@ https://i.postimg.cc/sX6Vd4qZ/Game-1-(56).jpg
 https://i.postimg.cc/63j9Jfgt/Game-1-(57).jpg
 https://i.postimg.cc/D0S72b36/Game-1-(58).jpg
 https://i.postimg.cc/fyVMw0QB/Game-1-(59).jpg
-https://i.postimg.cc/1XvVdFcc/Game-1-(6).jpg
 https://i.postimg.cc/pr3RyXPS/Game-1-(60).jpg
 https://i.postimg.cc/Y2Ppd8QR/Game-1-(61).jpg
 https://i.postimg.cc/SQPygVWN/Game-1-(62).jpg
 https://i.postimg.cc/Mp2zSTPV/Game-1-(63).jpg
 https://i.postimg.cc/7Z3wYkdW/Game-1-(64).jpg
 https://i.postimg.cc/vZFGsBqh/Game-1-(65).jpg
-https://i.postimg.cc/Hx4yQRrZ/Game-1-(7).jpg
-https://i.postimg.cc/nzYDvgX5/Game-1-(8).jpg
-https://i.postimg.cc/5ysQrzq8/Game-1-(9).jpg
     ` },
     { name: "Game 2", photos: `
 https://i.postimg.cc/bv9dZbSf/Game-2-(1).jpg
+https://i.postimg.cc/SsQRCsCZ/Game-2-(2).jpg
+https://i.postimg.cc/3wFWkp4s/Game-2-(3).jpg
+https://i.postimg.cc/j5q2P5Pk/Game-2-(4).jpg
+https://i.postimg.cc/ZRfRcSLn/Game-2-(5).jpg
+https://i.postimg.cc/0jbNXBWs/Game-2-(6).jpg
+https://i.postimg.cc/brsvVBCP/Game-2-(7).jpg
+https://i.postimg.cc/tJw4KNwp/Game-2-(8).jpg
+https://i.postimg.cc/4NHdzjHy/Game-2-(9).jpg
 https://i.postimg.cc/J720HR04/Game-2-(10).jpg
-https://i.postimg.cc/Y0zw3fkc/Game-2-(100).jpg
-https://i.postimg.cc/DfrFnFGN/Game-2-(101).jpg
-https://i.postimg.cc/yY7KN5hM/Game-2-(102).jpg
-https://i.postimg.cc/m2T4rqNB/Game-2-(103).jpg
-https://i.postimg.cc/wT9zBPcB/Game-2-(104).jpg
-https://i.postimg.cc/15MQVHJN/Game-2-(105).jpg
-https://i.postimg.cc/g2JPVZTv/Game-2-(106).jpg
-https://i.postimg.cc/gk4WLDNy/Game-2-(107).jpg
-https://i.postimg.cc/nhzt4DP1/Game-2-(108).jpg
-https://i.postimg.cc/9QnHJf33/Game-2-(109).jpg
 https://i.postimg.cc/BZVbPJb6/Game-2-(11).jpg
-https://i.postimg.cc/13j1JzxQ/Game-2-(110).jpg
-https://i.postimg.cc/q76VYd0B/Game-2-(111).jpg
-https://i.postimg.cc/JhHVgWmc/Game-2-(112).jpg
-https://i.postimg.cc/KY3SVyFG/Game-2-(113).jpg
-https://i.postimg.cc/W4qLKPj1/Game-2-(114).jpg
-https://i.postimg.cc/bJXcfFwj/Game-2-(115).jpg
-https://i.postimg.cc/63sJx1px/Game-2-(116).jpg
-https://i.postimg.cc/B6xWScjn/Game-2-(117).jpg
-https://i.postimg.cc/k4xrJF2K/Game-2-(118).jpg
-https://i.postimg.cc/50wc4qXy/Game-2-(119).jpg
 https://i.postimg.cc/MpkGtty8/Game-2-(12).jpg
-https://i.postimg.cc/LXzd9BJf/Game-2-(120).jpg
-https://i.postimg.cc/Rh9kN6tw/Game-2-(121).jpg
-https://i.postimg.cc/qq0PzhKw/Game-2-(122).jpg
-https://i.postimg.cc/kMvrLsrt/Game-2-(123).jpg
-https://i.postimg.cc/Xq3RpG5x/Game-2-(124).jpg
-https://i.postimg.cc/nVG8N28m/Game-2-(125).jpg
-https://i.postimg.cc/fyK6XzjW/Game-2-(126).jpg
-https://i.postimg.cc/vH8RynM2/Game-2-(127).jpg
 https://i.postimg.cc/rw6pgg5H/Game-2-(13).jpg
 https://i.postimg.cc/zGnGQWjy/Game-2-(14).jpg
 https://i.postimg.cc/mgQgnMwB/Game-2-(15).jpg
@@ -135,7 +115,6 @@ https://i.postimg.cc/CKSxp1PZ/Game-2-(16).jpg
 https://i.postimg.cc/nLphfzR7/Game-2-(17).jpg
 https://i.postimg.cc/CK7LhgX4/Game-2-(18).jpg
 https://i.postimg.cc/bvgNyh4P/Game-2-(19).jpg
-https://i.postimg.cc/SsQRCsCZ/Game-2-(2).jpg
 https://i.postimg.cc/SsKQjPbw/Game-2-(20).jpg
 https://i.postimg.cc/s2mDjrbV/Game-2-(21).jpg
 https://i.postimg.cc/XJvNXP0J/Game-2-(22).jpg
@@ -146,7 +125,6 @@ https://i.postimg.cc/fLbWkPhV/Game-2-(26).jpg
 https://i.postimg.cc/Qtn87qX0/Game-2-(27).jpg
 https://i.postimg.cc/L5YH3ZXr/Game-2-(28).jpg
 https://i.postimg.cc/Y9yrFxpF/Game-2-(29).jpg
-https://i.postimg.cc/3wFWkp4s/Game-2-(3).jpg
 https://i.postimg.cc/VvrYWbvw/Game-2-(30).jpg
 https://i.postimg.cc/NF3QJf2t/Game-2-(31).jpg
 https://i.postimg.cc/pV4VXkG7/Game-2-(32).jpg
@@ -157,7 +135,6 @@ https://i.postimg.cc/pLt2KrtG/Game-2-(36).jpg
 https://i.postimg.cc/mgGb7kGv/Game-2-(37).jpg
 https://i.postimg.cc/4xbXPGfX/Game-2-(38).jpg
 https://i.postimg.cc/Nj7QDtsT/Game-2-(39).jpg
-https://i.postimg.cc/j5q2P5Pk/Game-2-(4).jpg
 https://i.postimg.cc/cLMdhWxQ/Game-2-(40).jpg
 https://i.postimg.cc/zfz8PQvd/Game-2-(41).jpg
 https://i.postimg.cc/j59T2dXM/Game-2-(42).jpg
@@ -168,7 +145,6 @@ https://i.postimg.cc/J0kLkVY8/Game-2-(46).jpg
 https://i.postimg.cc/6TxNVjFG/Game-2-(47).jpg
 https://i.postimg.cc/CdpVCP9F/Game-2-(48).jpg
 https://i.postimg.cc/BtfG5YRL/Game-2-(49).jpg
-https://i.postimg.cc/ZRfRcSLn/Game-2-(5).jpg
 https://i.postimg.cc/5jWM57DP/Game-2-(50).jpg
 https://i.postimg.cc/zGjVBKRn/Game-2-(51).jpg
 https://i.postimg.cc/G3WBScCx/Game-2-(52).jpg
@@ -179,7 +155,6 @@ https://i.postimg.cc/6QbqVKcQ/Game-2-(56).jpg
 https://i.postimg.cc/0NXjGvn5/Game-2-(57).jpg
 https://i.postimg.cc/B6dvyCdf/Game-2-(58).jpg
 https://i.postimg.cc/sx72Rhr4/Game-2-(59).jpg
-https://i.postimg.cc/0jbNXBWs/Game-2-(6).jpg
 https://i.postimg.cc/fTQLfBcj/Game-2-(60).jpg
 https://i.postimg.cc/KcMjTdM1/Game-2-(61).jpg
 https://i.postimg.cc/BQ5vYHp7/Game-2-(62).jpg
@@ -190,7 +165,6 @@ https://i.postimg.cc/g2Y2fjBN/Game-2-(66).jpg
 https://i.postimg.cc/Dw2wt0YX/Game-2-(67).jpg
 https://i.postimg.cc/cLsLVC5Y/Game-2-(68).jpg
 https://i.postimg.cc/6pYpwKkN/Game-2-(69).jpg
-https://i.postimg.cc/brsvVBCP/Game-2-(7).jpg
 https://i.postimg.cc/YS0qCV7B/Game-2-(70).jpg
 https://i.postimg.cc/0N45Mf5K/Game-2-(71).jpg
 https://i.postimg.cc/MGLZMDZy/Game-2-(72).jpg
@@ -201,7 +175,6 @@ https://i.postimg.cc/cCysTLnn/Game-2-(76).jpg
 https://i.postimg.cc/nrbHThDG/Game-2-(77).jpg
 https://i.postimg.cc/sxY3LCYp/Game-2-(78).jpg
 https://i.postimg.cc/J0NRFCNS/Game-2-(79).jpg
-https://i.postimg.cc/tJw4KNwp/Game-2-(8).jpg
 https://i.postimg.cc/dQrQ3rbh/Game-2-(80).jpg
 https://i.postimg.cc/bYkYrk72/Game-2-(81).jpg
 https://i.postimg.cc/59L9yLh3/Game-2-(82).jpg
@@ -212,7 +185,6 @@ https://i.postimg.cc/g2kGg5nD/Game-2-(86).jpg
 https://i.postimg.cc/PrMtzhrv/Game-2-(87).jpg
 https://i.postimg.cc/x1xnhRm0/Game-2-(88).jpg
 https://i.postimg.cc/s2MsrhPQ/Game-2-(89).jpg
-https://i.postimg.cc/4NHdzjHy/Game-2-(9).jpg
 https://i.postimg.cc/Bvj40K5K/Game-2-(90).jpg
 https://i.postimg.cc/MpPqNDBS/Game-2-(91).jpg
 https://i.postimg.cc/DzRFyw5D/Game-2-(92).jpg
@@ -223,9 +195,45 @@ https://i.postimg.cc/HnggXvqn/Game-2-(96).jpg
 https://i.postimg.cc/qqxdLXrY/Game-2-(97).jpg
 https://i.postimg.cc/90YjptVH/Game-2-(98).jpg
 https://i.postimg.cc/Gtx1QJrR/Game-2-(99).jpg
+https://i.postimg.cc/Y0zw3fkc/Game-2-(100).jpg
+https://i.postimg.cc/DfrFnFGN/Game-2-(101).jpg
+https://i.postimg.cc/yY7KN5hM/Game-2-(102).jpg
+https://i.postimg.cc/m2T4rqNB/Game-2-(103).jpg
+https://i.postimg.cc/wT9zBPcB/Game-2-(104).jpg
+https://i.postimg.cc/15MQVHJN/Game-2-(105).jpg
+https://i.postimg.cc/g2JPVZTv/Game-2-(106).jpg
+https://i.postimg.cc/gk4WLDNy/Game-2-(107).jpg
+https://i.postimg.cc/nhzt4DP1/Game-2-(108).jpg
+https://i.postimg.cc/9QnHJf33/Game-2-(109).jpg
+https://i.postimg.cc/13j1JzxQ/Game-2-(110).jpg
+https://i.postimg.cc/q76VYd0B/Game-2-(111).jpg
+https://i.postimg.cc/JhHVgWmc/Game-2-(112).jpg
+https://i.postimg.cc/KY3SVyFG/Game-2-(113).jpg
+https://i.postimg.cc/W4qLKPj1/Game-2-(114).jpg
+https://i.postimg.cc/bJXcfFwj/Game-2-(115).jpg
+https://i.postimg.cc/63sJx1px/Game-2-(116).jpg
+https://i.postimg.cc/B6xWScjn/Game-2-(117).jpg
+https://i.postimg.cc/k4xrJF2K/Game-2-(118).jpg
+https://i.postimg.cc/50wc4qXy/Game-2-(119).jpg
+https://i.postimg.cc/LXzd9BJf/Game-2-(120).jpg
+https://i.postimg.cc/Rh9kN6tw/Game-2-(121).jpg
+https://i.postimg.cc/qq0PzhKw/Game-2-(122).jpg
+https://i.postimg.cc/kMvrLsrt/Game-2-(123).jpg
+https://i.postimg.cc/Xq3RpG5x/Game-2-(124).jpg
+https://i.postimg.cc/nVG8N28m/Game-2-(125).jpg
+https://i.postimg.cc/fyK6XzjW/Game-2-(126).jpg
+https://i.postimg.cc/vH8RynM2/Game-2-(127).jpg
     ` },
     { name: "Game 3", photos: `
 https://i.postimg.cc/4yqd9R6P/Game-3-(1).jpg
+https://i.postimg.cc/Hs8jCjmS/Game-3-(2).jpg
+https://i.postimg.cc/GhT919RV/Game-3-(3).jpg
+https://i.postimg.cc/PrvNkNhG/Game-3-(4).jpg
+https://i.postimg.cc/Jzw07m47/Game-3-(5).jpg
+https://i.postimg.cc/hGst0d88/Game-3-(6).jpg
+https://i.postimg.cc/RF0VpZGw/Game-3-(7).jpg
+https://i.postimg.cc/G2S3WnSX/Game-3-(8).jpg
+https://i.postimg.cc/V6HsxPHH/Game-3-(9).jpg
 https://i.postimg.cc/76QPFrWk/Game-3-(10).jpg
 https://i.postimg.cc/6q26wbkR/Game-3-(11).jpg
 https://i.postimg.cc/fWpT5Zdb/Game-3-(12).jpg
@@ -236,7 +244,6 @@ https://i.postimg.cc/bwjYcT3c/Game-3-(16).jpg
 https://i.postimg.cc/2SfjRw2k/Game-3-(17).jpg
 https://i.postimg.cc/qvdBVLjH/Game-3-(18).jpg
 https://i.postimg.cc/6pN6J0Y9/Game-3-(19).jpg
-https://i.postimg.cc/Hs8jCjmS/Game-3-(2).jpg
 https://i.postimg.cc/Qdk8XTyg/Game-3-(20).jpg
 https://i.postimg.cc/q7Jkg7fk/Game-3-(21).jpg
 https://i.postimg.cc/7ZMHx2Wj/Game-3-(22).jpg
@@ -247,7 +254,6 @@ https://i.postimg.cc/XvjVXvMX/Game-3-(26).jpg
 https://i.postimg.cc/d1DwmStC/Game-3-(27).jpg
 https://i.postimg.cc/zfxqh15k/Game-3-(28).jpg
 https://i.postimg.cc/hG2Kmqgp/Game-3-(29).jpg
-https://i.postimg.cc/GhT919RV/Game-3-(3).jpg
 https://i.postimg.cc/pTyRY1Lx/Game-3-(30).jpg
 https://i.postimg.cc/vBDbLSHS/Game-3-(31).jpg
 https://i.postimg.cc/nzMpYwcS/Game-3-(32).jpg
@@ -255,12 +261,6 @@ https://i.postimg.cc/63TtL15P/Game-3-(33).jpg
 https://i.postimg.cc/V6T17BJy/Game-3-(34).jpg
 https://i.postimg.cc/xC7YsycW/Game-3-(35).jpg
 https://i.postimg.cc/Pxch6zPg/Game-3-(36).jpg
-https://i.postimg.cc/PrvNkNhG/Game-3-(4).jpg
-https://i.postimg.cc/Jzw07m47/Game-3-(5).jpg
-https://i.postimg.cc/hGst0d88/Game-3-(6).jpg
-https://i.postimg.cc/RF0VpZGw/Game-3-(7).jpg
-https://i.postimg.cc/G2S3WnSX/Game-3-(8).jpg
-https://i.postimg.cc/V6HsxPHH/Game-3-(9).jpg
 https://i.postimg.cc/9QqxTPhf/Game-3-(37).jpg
 https://i.postimg.cc/Hk7S50gV/Game-3-(38).jpg
 https://i.postimg.cc/yYGQkQwJ/Game-3-(39).jpg
@@ -306,7 +306,7 @@ https://i.postimg.cc/rF4WNfDp/Game-3-(78).jpg
 https://i.postimg.cc/5NzvSsXW/Game-3-(79).jpg
 https://i.postimg.cc/vZLVpD7h/Game-3-(80).jpg
 https://i.postimg.cc/52qCZj5Z/Game-3-(81).jpg
-        ` },
+    ` },
     { name: "Team Photos", photos: `
 https://i.postimg.cc/50pmfhNc/DSC-0175.jpg
 https://i.postimg.cc/c4vcNkp5/DSC-0176.jpg
@@ -425,7 +425,7 @@ GALLERY("bourbon-10s-2026", {
   albumLink: "",
   videos: "bourbon-10s-2026",
 
-  // Paste new ImgBB links between the two ` marks below (or use new-gallery.html)
+  // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
 
   `,
@@ -1335,7 +1335,7 @@ GALLERY("nash-bash-2026", {
   albumLink: "",
   videos: "nash-bash-2026",
 
-  // Paste new ImgBB links between the two ` marks below (or use new-gallery.html)
+  // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
 
   `,
@@ -3606,7 +3606,7 @@ GALLERY("vs-clarksville-huntress", {
   albumLink: "",
   videos: "vs-clarksville-huntress",
 
-  // Paste new ImgBB links between the two ` marks below (or use new-gallery.html)
+  // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
 
   `,
@@ -4491,7 +4491,7 @@ GALLERY("vs-motley", {
   albumLink: "",
   videos: "",
 
-  // Paste new ImgBB links between the two ` marks below (or use new-gallery.html)
+  // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
 
   `,
@@ -5345,7 +5345,7 @@ GALLERY("vs-louisville-sharks", {
   albumLink: "",
   videos: "vs-louisville-sharks",
 
-  // Paste new ImgBB links between the two ` marks below (or use new-gallery.html)
+  // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
 
   `,
@@ -5965,7 +5965,7 @@ GALLERY("vs-knoxville-minx", {
   albumLink: "",
   videos: "vs-knoxville-minx",
 
-  // Paste new ImgBB links between the two ` marks below (or use new-gallery.html)
+  // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
 
   `,
@@ -6963,7 +6963,7 @@ GALLERY("vs-knoxville-tns-7", {
   albumLink: "",
   videos: "vs-knoxville-tns-7",
 
-  // Paste new ImgBB links between the two ` marks below (or use new-gallery.html)
+  // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
 
   `,
@@ -7795,7 +7795,7 @@ GALLERY("bourbon-country-10s", {
   albumLink: "",
   videos: "",
 
-  // Paste new ImgBB links between the two ` marks below (or use new-gallery.html)
+  // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
 
   `,
@@ -8075,7 +8075,7 @@ GALLERY("rugby-04-12-2025", {
   albumLink: "",
   videos: "",
 
-  // Paste new ImgBB links between the two ` marks below (or use new-gallery.html)
+  // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
 
   `,

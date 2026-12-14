@@ -34,7 +34,10 @@
         <button id="close" type="button">Close</button>
       </span>
     </div>
-    <div class="stage"><img id="big" alt=""></div>
+    <div class="stage">
+      <img id="big" alt="">
+      <div class="note" id="note" role="status" hidden></div>
+    </div>
     <div class="bar bottom">
       <button id="prev" type="button">&larr; Previous</button>
       <button id="next" type="button">Next &rarr;</button>
@@ -51,9 +54,22 @@
     let photos = [];
     let current = 0;
 
+    // Small photos start loading only when they are about to scroll into view,
+    // so a tab with 300 photos does not try to download all of them at once.
+    const watcher = "IntersectionObserver" in window
+      ? new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            watcher.unobserve(entry.target);
+            entry.target.src = entry.target.dataset.src;
+          });
+        }, { rootMargin: "300px" })
+      : null;
+
     function showTab(tab) {
       [...$("tabs").children].forEach(b => b.setAttribute("aria-selected", b.textContent === tab.name));
       photos = tab.photos;
+      if (watcher) watcher.disconnect();
       $("panel").replaceChildren();
       if (!photos.length) {
         const note = document.createElement("p");
@@ -67,30 +83,80 @@
       photos.forEach((photo, i) => {
         const button = document.createElement("button");
         button.type = "button";
+        button.setAttribute("aria-label", "Open " + tab.name + " photo " + label(photo.src));
         const img = document.createElement("img");
-        img.loading = "lazy";
-        img.alt = tab.name + " photo " + label(photo.src);
+        img.alt = "";
+        img.decoding = "async";
         img.onerror = () => button.classList.add("broken");
-        img.src = photo.src;
         button.append(img);
+        if (watcher) { img.dataset.src = photo.src; watcher.observe(img); }
+        else { img.loading = "lazy"; img.src = photo.src; }
         button.onclick = () => { show(i); $("viewer").showModal(); };
         grid.append(button);
       });
       $("panel").append(grid);
     }
 
+    // Shows a message in the middle of the big photo ("" hides it)
+    function say(text, busy) {
+      $("note").textContent = text;
+      $("note").classList.toggle("busy", !!busy);
+      $("note").hidden = !text;
+    }
+
+    // Quietly downloads the photos next to this one so Next / Previous feel quick.
+    // They are kept in this list so the browser does not throw them away.
+    const nearby = [];
+    function preload(i) {
+      const pic = new Image();
+      pic.src = photos[(i + photos.length) % photos.length].src;
+      nearby.push(pic);
+      if (nearby.length > 4) nearby.shift();
+    }
+
+    let latest = 0, slowTimer = 0;
     function show(i) {
       current = (i + photos.length) % photos.length;
       const photo = photos[current];
-      $("big").src = photo.src;
-      $("big").alt = label(photo.src);
+      const big = $("big");
+      const mine = ++latest;            // if you click again before this photo arrives, only the newest click counts
+      clearTimeout(slowTimer);
+
       $("full").href = photo.page || photo.src;
       $("caption").textContent = label(photo.src) + "  (" + (current + 1) + " of " + photos.length + ")";
+      big.alt = label(photo.src);
+
+      // Hide the old photo right away, so it is obvious the new one is on its way
+      big.classList.add("loading");
+      say("Loading photo…", true);
+      slowTimer = setTimeout(() => { if (mine === latest) say("Still loading… this photo is a big file.", true); }, 6000);
+
+      const arrived = () => {
+        if (mine !== latest) return;
+        clearTimeout(slowTimer);
+        big.classList.remove("loading");
+        say("");
+        if (photos.length > 1) { preload(current + 1); preload(current - 1); }
+      };
+      const failed = () => {
+        if (mine !== latest) return;
+        clearTimeout(slowTimer);
+        say("This photo would not load. Try Next, or Full size.");
+      };
+      big.onload = arrived;
+      big.onerror = failed;
+      big.src = photo.src;
+      if (big.complete) { if (big.naturalWidth) arrived(); else failed(); }   // already downloaded earlier
     }
 
     $("prev").onclick = () => show(current - 1);
     $("next").onclick = () => show(current + 1);
     $("close").onclick = () => $("viewer").close();
+    $("viewer").addEventListener("close", () => {   // stop downloading a photo nobody is looking at
+      latest++;
+      clearTimeout(slowTimer);
+      $("big").removeAttribute("src");
+    });
     document.addEventListener("keydown", e => {
       if (!$("viewer").open) return;
       if (e.key === "ArrowLeft") show(current - 1);
