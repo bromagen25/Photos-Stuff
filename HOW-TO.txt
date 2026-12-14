@@ -1,0 +1,46 @@
+BROMAGENS RUGBY PHOTOS - QUICK GUIDE (Postimages)
+
+All your galleries are in ONE file: galleries.js
+
+BEFORE YOU UPLOAD PHOTOS
+- On Postimages, set the expiration to "No expiration" when you upload,
+  or the photos will disappear later and the gallery will break.
+- Put one event's photos in one album and name them by type:
+    Game1 (1)  Game1 (2) ...   Game2 (1) ...   Team (1) ...
+  Photos whose names start the same go in the same tab.
+
+MAKE A NEW GALLERY
+1. Open your album on Postimages and click "Get Postimages links" in your
+   bookmarks bar. Wait for it to finish, then click "Copy all".
+   (No button? On the album page open "Codes for all images", choose
+   "Direct link", and copy that.)
+2. Open new-gallery.html on your live site. Type the name, paste the links.
+   Your tabs appear. Rename them and change their order if you like.
+3. Click "Make gallery", then "Download galleries.js".
+4. On GitHub: Add file > Upload files > drag galleries.js in > Commit.
+   It replaces the old one. Wait a few minutes and refresh your site.
+
+PASTE INTO THE FILE BY HAND INSTEAD
+At the bottom of new-gallery.html there is a block to copy. Paste it under
+the line "NEW GALLERIES ARE ADDED BELOW THIS LINE" in galleries.js, type the
+name, type your tab names, and paste your links between the two ` marks.
+
+ADD MORE PHOTOS TO A GALLERY LATER
+Copy the album's links again, open new-gallery.html, use box 2, pick the
+gallery, paste, download, upload. Photos already there are not doubled.
+
+REBUILD AN OLD GALLERY (like Knoxville Santa 7s)
+In box 1 use "Rebuild an old gallery instead?" and pick it. It keeps its
+place in the list and its video links.
+
+ADD VIDEOS
+Edit videos.js and paste YouTube links between the ` marks of the right tab.
+
+IMPORTANT
+- Do one change at a time. Wait until your last upload shows on the site
+  before using the tools again, or the new file can undo it.
+- If a tab has a strange name (like "IMG 0856s"), that photo's name does not
+  match the others. Rename the photo on Postimages or fix its tab name.
+- If the home page shows a red message with a line number, open galleries.js
+  on GitHub, look at that line and the one above it for a missing ` mark or
+  comma. You can also click "History" on the file to go back to a good version.
