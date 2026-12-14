@@ -29,7 +29,7 @@ GALLERY("knoxville-santa-7s-2026", {
 
   tabs: [
     { name: "Game 1", photos: `
-    https://i.postimg.cc/Rh4wy4rC/Game-1-(1).jpg
+https://i.postimg.cc/Rh4wy4rC/Game-1-(1).jpg
 https://i.postimg.cc/XNL5XMSd/Game-1-(10).jpg
 https://i.postimg.cc/wMwRrNcF/Game-1-(11).jpg
 https://i.postimg.cc/X7vCC2nW/Game-1-(12).jpg
@@ -96,7 +96,7 @@ https://i.postimg.cc/nzYDvgX5/Game-1-(8).jpg
 https://i.postimg.cc/5ysQrzq8/Game-1-(9).jpg
     ` },
     { name: "Game 2", photos: `
-    https://i.postimg.cc/bv9dZbSf/Game-2-(1).jpg
+https://i.postimg.cc/bv9dZbSf/Game-2-(1).jpg
 https://i.postimg.cc/J720HR04/Game-2-(10).jpg
 https://i.postimg.cc/Y0zw3fkc/Game-2-(100).jpg
 https://i.postimg.cc/DfrFnFGN/Game-2-(101).jpg
