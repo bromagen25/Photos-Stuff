@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Bromagens Rugby Photos</a>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="videos.html">Videos</a>
+      <button type="button" id="share">Share</button>
+    </nav>
+  </header>
+  <main>
+    <h1>Gallery tools</h1>
+    <p class="warning" id="warning" hidden></p>
+
+    <section class="maker">
+      <h2>1. Make a gallery</h2>
+      <p class="empty">Name your photos on Postimages like <b>Game1 (1)</b>, <b>Game1 (2)</b>, <b>Team (1)</b>. Photos whose names start the same go in the same tab.</p>
+      <form id="form">
+        <label>Gallery name (with date)
+          <input id="name" required placeholder="LBW vs Louisville (03/07/2027)">
+        </label>
+        <label>Postimages album link (optional)
+          <input id="album" type="url" placeholder="https://postimg.cc/gallery/...">
+        </label>
+        <label>Rebuild an old gallery instead? (keeps its video links)
+          <select id="replace"></select>
+        </label>
+        <label>All the photo links (from "Get photo links")
+          <textarea id="links" rows="8" wrap="off"></textarea>
+        </label>
+        <p class="empty" id="found"></p>
+        <div id="tabrows" hidden>
+          <h3>Your tabs</h3>
+          <p class="empty">Type over a name to rename a tab. Use the arrows to change the order.</p>
+          <div id="tablist"></div>
+        </div>
+        <button type="submit" class="button" id="make">Make gallery</button>
+      </form>
+      <div id="result" hidden>
+        <h3>Now do this</h3>
+        <ol>
+          <li><a class="button" id="dl-new"></a></li>
+          <li>On GitHub, choose <b>Add file &rarr; Upload files</b>, drag <b>galleries.js</b> in, and commit. It replaces the old one.</li>
+          <li>Wait a few minutes, then refresh your site.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="maker">
+      <h2>2. Add photos to a gallery</h2>
+      <form id="swap">
+        <label>Which gallery
+          <select id="which"></select>
+        </label>
+        <label>Photo links (paste the whole album again, new photos get added)
+          <textarea id="swaplinks" rows="6" wrap="off"></textarea>
+        </label>
+        <label id="targetbox">Photos that are not in the gallery yet go in
+          <select id="target"></select>
+        </label>
+        <button type="submit" class="button" id="swapmake">Make updated galleries.js</button>
+      </form>
+      <div id="swapresult" hidden>
+        <h3>Now do this</h3>
+        <p id="summary"></p>
+        <ol>
+          <li><a class="button" id="dl-swap"></a></li>
+          <li>On GitHub, choose <b>Add file &rarr; Upload files</b>, drag <b>galleries.js</b> in, and commit. It replaces the old one.</li>
+          <li>Wait a few minutes, then refresh your site.</li>
+        </ol>
+      </div>
+    </section>
+
+    <p class="empty">Do one change at a time: wait until your last upload shows on the site before using these tools again, or the new file can undo it.</p>
+
+    <section class="maker">
+      <h2>Prefer to paste into the file by hand?</h2>
+      <p class="empty">Copy this, paste it under the line "NEW GALLERIES ARE ADDED BELOW THIS LINE" in galleries.js, then change the name, tab names and links.</p>
+      <textarea id="template" class="template" rows="16" readonly wrap="off"></textarea>
+      <button type="button" class="plain" id="copy-template">Copy</button>
+    </section>
+
+    <h2>Where each gallery stands</h2>
+    <table>
+      <thead><tr><th>Gallery</th><th>Photos</th><th>Tabs</th></tr></thead>
+      <tbody id="status"></tbody>
+    </table>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="galleries.js"></script>
+  <script src="share.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const MARKER = "// >>> NEW GALLERIES ARE ADDED BELOW THIS LINE <<<";
+    const warn = text => { $("warning").textContent = text; $("warning").hidden = !text; };
+
+    async function liveText() {
+      const response = await fetch("galleries.js?fresh=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) throw new Error("Could not read galleries.js from your site.");
+      return response.text();
+    }
+    function offer(link, text) {
+      link.href = URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
+      link.download = "galleries.js";
+      link.textContent = "Download galleries.js";
+    }
+    const indent = links => links.map(link => "    " + link).join("\n");
+    const option = (value, label) => Object.assign(document.createElement("option"), { value, textContent: label });
+    const sectionOf = (text, id) => {          // where one gallery starts and ends in galleries.js
+      const start = text.indexOf("GALLERY(" + JSON.stringify(id) + ",");
+      if (start < 0) return null;
+      const closing = text.indexOf("\n});", start);
+      return { start, end: closing < 0 ? text.length : closing + 4 };
+    };
+
+    // ---- 1. make a gallery ----
+    $("replace").append(option("", "No - make a brand new gallery"));
+    GALLERY_LIST.forEach(id => $("replace").append(option(id, "Rebuild: " + GALLERIES[id].title)));
+    $("replace").onchange = () => {
+      if ($("replace").value && !$("name").value.trim()) $("name").value = GALLERIES[$("replace").value].title;
+    };
+
+    let tabState = [];
+    function drawTabs() {
+      $("tablist").replaceChildren(...tabState.map((tab, i) => {
+        const row = document.createElement("div");
+        row.className = "tabrow";
+        const input = document.createElement("input");
+        input.value = tab.name;
+        input.setAttribute("aria-label", "Tab name");
+        input.oninput = () => { tab.name = input.value; };
+        const count = document.createElement("span");
+        count.textContent = tab.count + (tab.count === 1 ? " photo" : " photos");
+        const mover = (label, to) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "plain";
+          button.textContent = label;
+          button.disabled = to < 0 || to >= tabState.length;
+          button.onclick = () => { [tabState[i], tabState[to]] = [tabState[to], tabState[i]]; drawTabs(); };
+          return button;
+        };
+        row.append(input, count, mover("↑", i - 1), mover("↓", i + 1));
+        return row;
+      }));
+      $("tabrows").hidden = !tabState.length;
+    }
+    function refreshTabs() {
+      const links = extractLinks($("links").value);
+      const groups = groupByName({ photos: links.join("\n") });
+      const byKey = new Map(groups.map(group => [group.key, group]));
+      tabState = tabState.filter(tab => byKey.has(tab.key)).map(tab => ({ ...tab, count: byKey.get(tab.key).photos.length }));
+      groups.forEach(group => {
+        if (!tabState.some(tab => tab.key === group.key)) tabState.push({ key: group.key, name: group.name, count: group.photos.length });
+      });
+      $("found").textContent = links.length ? links.length + " photos found." : "";
+      drawTabs();
+    }
+    $("links").addEventListener("input", () => { refreshTabs(); $("result").hidden = true; });
+    $("form").addEventListener("input", () => { $("result").hidden = true; });
+
+    $("form").onsubmit = async event => {
+      event.preventDefault();
+      warn("");
+      const title = $("name").value.trim();
+      const links = extractLinks($("links").value);
+      if (!title) return warn("Please type a gallery name.");
+      if (!links.length) return warn("Paste the photo links first.");
+      const rebuild = $("replace").value;
+      const id = rebuild || slug(title);
+      let text;
+      try { text = await liveText(); } catch (error) { return warn(error.message); }
+      const existing = sectionOf(text, id);
+      if (!rebuild && existing) return warn("A gallery with this name already exists. Change the name, or pick it under \"Rebuild an old gallery\".");
+      if (rebuild && !existing) return warn("Could not find that gallery in galleries.js. Wait a few minutes after your last upload and try again.");
+      const at = text.indexOf(MARKER);
+      if (!rebuild && at < 0) return warn('Could not find the line "NEW GALLERIES ARE ADDED BELOW THIS LINE" in galleries.js. Please do not delete it.');
+
+      const keep = rebuild ? GALLERIES[rebuild] : {};
+      const names = tabState.map(tab => "    " + JSON.stringify(tab.key) + ": " + JSON.stringify(tab.name.trim() || tab.key) + ",\n").join("");
+      const bar = "// " + "=".repeat(66);
+      const block = bar + "\n//  " + title.replace(/[\r\n]+/g, " ") + "\n" + bar + "\n" +
+        "GALLERY(" + JSON.stringify(id) + ", {\n" +
+        "  title: " + JSON.stringify(title) + ",\n" +
+        "  description: " + JSON.stringify(keep.description || "") + ",\n" +
+        '  cover: "",\n' +
+        "  albumLink: " + JSON.stringify($("album").value.trim() || keep.albumLink || "") + ",\n" +
+        "  videos: " + JSON.stringify(keep.videos || "") + ",\n\n" +
+        "  // Left: the start of your photo names. Right: what the tab is called.\n" +
+        "  tabNames: {\n" + names + "  },\n\n" +
+        "  // Paste your photo links between the two ` marks below.\n" +
+        "  photos: `\n" + indent(links) + "\n  `,\n});\n";
+
+      let result;
+      if (rebuild) {
+        // swap the old gallery (and its title banner) for the new one, in the same place
+        let from = existing.start;
+        const lines = text.slice(0, from).split("\n");
+        if (lines.length > 4 && lines[lines.length - 1] === "" && lines[lines.length - 2].startsWith("// ====") &&
+            lines[lines.length - 3].startsWith("//  ") && lines[lines.length - 4].startsWith("// ====")) {
+          from -= lines.slice(-4).join("\n").length;
+        }
+        result = text.slice(0, from) + block.trimEnd() + text.slice(existing.end);
+      } else {
+        const insertAt = at + MARKER.length;
+        result = text.slice(0, insertAt) + "\n\n" + block + text.slice(insertAt);
+      }
+      offer($("dl-new"), result);
+      $("result").hidden = false;
+      $("result").scrollIntoView();
+    };
+
+    // ---- 2. add photos to a gallery ----
+    GALLERY_LIST.forEach(id => $("which").append(option(id, GALLERIES[id].title)));
+
+    function fillTargets() {
+      const data = GALLERIES[$("which").value];
+      $("targetbox").hidden = typeof data.photos === "string";     // newer galleries sort themselves into tabs
+      if (typeof data.photos === "string") return;
+      const tabs = data.tabs.map(tab => ({ name: tab.name, count: readPhotos(tab.photos).length }));
+      const biggest = tabs.reduce((best, tab) => tab.count > best.count ? tab : best, { name: "", count: -1 });
+      const wanted = tabs.some(tab => tab.name === data.extraTab) ? data.extraTab : biggest.name;
+      const options = tabs.map(tab => {
+        const item = option(tab.name, tab.name + " (" + tab.count + " now)");
+        item.selected = tab.name === wanted;
+        return item;
+      });
+      $("target").replaceChildren(...options, option("", 'A new "More Photos" tab'));
+    }
+    $("which").onchange = fillTargets;
+    fillTargets();
+    $("swap").addEventListener("input", () => { $("swapresult").hidden = true; });
+
+    $("swap").onsubmit = async event => {
+      event.preventDefault();
+      warn("");
+      const id = $("which").value;
+      const data = GALLERIES[id];
+      const pasted = extractLinks($("swaplinks").value);
+      if (!pasted.length) return warn("Paste the photo links first.");
+      let text;
+      try { text = await liveText(); } catch (error) { return warn(error.message); }
+      const section = sectionOf(text, id);
+      if (!section) return warn("Could not find this gallery in galleries.js. Wait a few minutes after your last upload and try again.");
+      const mine = text.slice(section.start, section.end);
+
+      if (typeof data.photos === "string") {
+        const box = /\n[ \t]*photos:\s*`/.exec(mine);
+        if (!box) return warn("Could not find this gallery's photos box in galleries.js.");
+        const from = section.start + box.index + box[0].length;
+        const to = text.indexOf("`", from);
+        const before = extractLinks(text.slice(from, to));
+        const merged = extractLinks(before.join("\n") + "\n" + pasted.join("\n"));
+        const built = buildGallery({ photos: merged.join("\n"), tabNames: data.tabNames });
+        const added = merged.length - before.length;
+        $("summary").textContent = added + (added === 1 ? " new photo" : " new photos") + " will be added (" + (pasted.length - added) + " were already there). Tabs: " +
+          built.tabs.map(tab => tab.name + " (" + tab.photos.length + ")").join(", ") + ".";
+        offer($("dl-swap"), text.slice(0, from) + "\n" + indent(merged) + "\n  " + text.slice(to));
+      } else {
+        const target = $("target").value;
+        const key = text.indexOf("newLinks: `", section.start);
+        if (key < 0 || key > section.end) return warn("Could not find this gallery's newLinks box in galleries.js.");
+        const from = key + "newLinks: `".length;
+        const to = text.indexOf("`", from);
+        const combined = extractLinks(text.slice(from, to) + "\n" + pasted.join("\n")).join("\n");
+        const built = buildGallery({ tabs: data.tabs, newLinks: combined, extraTab: target });
+        const total = combined.split("\n").length;
+        const where = target ? 'in "' + target + '"' : 'in a new "More Photos" tab';
+        $("summary").textContent = (total - built.extra) + " of " + total + " links matched old photos and will replace them in place. " +
+          (built.extra ? built.extra + (built.extra === 1 ? " photo is" : " photos are") + " new and will be added " + where + "." : "There are no new photos to add.");
+        // keep the gallery's text, drop any old extraTab line, put the new one under "videos"
+        let head = text.slice(section.start, key).replace(/  extraTab: ?"(?:[^"\\\n]|\\.)*",?\n/, "");
+        const line = target ? "  extraTab: " + JSON.stringify(target) + ",\n" : "";
+        const afterVideos = /\n  videos: "(?:[^"\\\n]|\\.)*",\n/;
+        if (line && afterVideos.test(head)) head = head.replace(afterVideos, m => m + line);
+        else if (line) head += line.slice(2) + "  ";
+        offer($("dl-swap"), text.slice(0, section.start) + head + "newLinks: `\n" + combined + "\n  " + text.slice(to));
+      }
+      $("swapresult").hidden = false;
+      $("swapresult").scrollIntoView();
+    };
+
+    // ---- paste-by-hand template ----
+    $("template").value = [
+      'GALLERY("short-name-no-spaces", {',
+      '  title: "LBW vs Louisville (03/07/2027)",',
+      '  description: "",',
+      '  cover: "",',
+      '  albumLink: "",',
+      '  videos: "",',
+      '',
+      '  // Left: the start of your photo names. Right: what the tab is called.',
+      '  tabNames: {',
+      '    "game1": "Game 1",',
+      '    "game2": "Game 2",',
+      '    "team": "Team Photos",',
+      '  },',
+      '',
+      '  // Paste your photo links between the two ` marks below.',
+      '  photos: `',
+      '',
+      '  `,',
+      '});',
+      ''
+    ].join("\n");
+    $("copy-template").onclick = async () => {
+      $("template").select();
+      try { await navigator.clipboard.writeText($("template").value); } catch (error) { document.execCommand("copy"); }
+      $("copy-template").textContent = "Copied!";
+    };
+
+    // ---- status table ----
+    GALLERY_LIST.forEach(id => {
+      const built = buildGallery(GALLERIES[id]);
+      const row = document.createElement("tr");
+      [GALLERIES[id].title, built.all.length, built.tabs.map(tab => tab.name + " (" + tab.photos.length + ")").join(", ")].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      });
+      $("status").append(row);
+    });
+
+    showProblems($("warning"));
+    if (location.protocol === "file:") {
+      warn("Use this page on your live website, not from your computer, so it can read your current galleries.js.");
+      $("make").disabled = true;
+      $("swapmake").disabled = true;
+    }
+  </script>
+</body>
+</html>
