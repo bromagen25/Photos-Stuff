@@ -106,10 +106,10 @@ const VIDEO_TABS = [
 
   // ==================== Full YouTube playlist ====================
   {
-    name: "YouTube Playlist",
+    name: "",
     gallery: "",
     videos: `
-      https://www.youtube.com/playlist?list=PLyN7rEj167lycY3oc5zwo64QjJ92IHrjk
+      
     `,
   },
 ];
