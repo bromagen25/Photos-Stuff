@@ -91,6 +91,17 @@ const VIDEO_TABS = [
     `,
   },
 
+  // ==================== Knoxville Santa 7s (12/05/2026) ====================
+  {
+    name: "Knoxville Santa 7s (12/05/2026)",
+    gallery: "knoxville-santa-7s-2026",
+    videos: `
+      https://youtu.be/192X4RUydfk
+      https://youtu.be/GiI76nJBCX0
+      https://youtu.be/cjyvLn2dLao
+    `,
+  },
+
   // ==================== Full YouTube playlist ====================
   {
     name: "YouTube Playlist",

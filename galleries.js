@@ -20,7 +20,7 @@ GALLERY("knoxville-santa-7s-2026", {
   description: "",
   cover: "https://i.postimg.cc/pdCjjDNQ/DSC-0206.jpg",
   albumLink: "https://postimg.cc/gallery/w9qDK40",
-  videos: "",
+  videos: "knoxville-santa-7s-2026",
 
   // More Postimages links can go between the two ` marks below (or use new-gallery.html, which is easier)
   newLinks: `
@@ -411,6 +411,24 @@ https://i.postimg.cc/Dwj461yq/DSC-0645.jpg
 https://i.postimg.cc/Qd4Kmcxg/DSC-0646.jpg
 https://i.postimg.cc/Xqbrq8Q0/DSC-0647.jpg
 https://i.postimg.cc/br9sttBf/DSC-0648.jpg
+    ` },
+    { name: "Free Agents", photos: `
+https://i.postimg.cc/mDR4F5fy/1-(1).jpg
+https://i.postimg.cc/qR0rC5Vw/1-(2).jpg
+https://i.postimg.cc/k4cmNvqK/1-(3).jpg
+https://i.postimg.cc/2SbCpW7b/1-(4).jpg
+https://i.postimg.cc/3RBTjFYF/1-(5).jpg
+https://i.postimg.cc/tJvGwR1Y/1-(6).jpg
+https://i.postimg.cc/SRxpgYKQ/1-(7).jpg
+https://i.postimg.cc/6qbxg67q/1-(8).jpg
+https://i.postimg.cc/1X712RgN/1-(9).jpg
+https://i.postimg.cc/05Vvbnt1/1-(10).jpg
+https://i.postimg.cc/GtgnV3Bg/1-(11).jpg
+https://i.postimg.cc/3JWTpG6v/1-(12).jpg
+https://i.postimg.cc/SN5pGsFt/1-(13).jpg
+https://i.postimg.cc/gkrWRh5K/1-(14).jpg
+https://i.postimg.cc/PrNjZDcV/1-(15).jpg
+https://i.postimg.cc/25NRPK5Q/1-(16).jpg
     ` },
   ],
 });
