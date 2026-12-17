@@ -99,6 +99,8 @@ const VIDEO_TABS = [
       https://youtu.be/192X4RUydfk
       https://youtu.be/GiI76nJBCX0
       https://youtu.be/cjyvLn2dLao
+      https://youtu.be/9gnxgB3YuyU
+      https://youtube.com/shorts/4cP2Wsug5vw?feature=share
     `,
   },
 
