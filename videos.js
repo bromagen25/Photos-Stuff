@@ -103,13 +103,4 @@ const VIDEO_TABS = [
       https://youtube.com/shorts/4cP2Wsug5vw?feature=share
     `,
   },
-
-  // ==================== Full YouTube playlist ====================
-  {
-    name: "",
-    gallery: "",
-    videos: `
-      
-    `,
-  },
 ];
